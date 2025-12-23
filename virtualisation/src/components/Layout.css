@@ -1,0 +1,62 @@
+.layout-container {
+  display: flex;
+  gap: 10px;
+}
+
+.sidebar-container {
+  flex: 0 0 20%;
+  margin: 0;
+  height: 100vh;
+  background-color: rgb(172, 172, 179);
+  position: sticky;
+  top: 0;
+}
+
+.sidebar-container-close {
+  height: 100vh;
+  background-color: rgb(172, 172, 179);
+}
+.sidebar-container-close > :last-child {
+  padding: 2px 4px;
+  margin-left: 10px;
+  position: absolute;
+  bottom: 20px;
+}
+.sidebar-container > :last-child {
+  padding: 2px 4px;
+
+  margin-left: 10px;
+  position: absolute;
+  bottom: 20px;
+}
+
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header-container {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.content-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+ol {
+  padding: 10px 5px;
+  background-color: rgb(237, 227, 227);
+}
+ol:hover {
+  cursor: pointer;
+  background-color: gray;
+}
