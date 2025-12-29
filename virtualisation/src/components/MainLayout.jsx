@@ -1,10 +1,10 @@
 import Headers from "./Headers";
 import Sidebar from "./Sidebar";
-import "./Layout.css";
+import "./MainLayout.css";
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 
-const Layout = () => {
+const MainLayout = () => {
   const [openSidebar, setOpenSidebar] = useState(true);
 
   return (
@@ -28,4 +28,4 @@ const Layout = () => {
     </div>
   );
 };
-export default Layout;
+export default MainLayout;

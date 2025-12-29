@@ -52,3 +52,18 @@
   margin-top: 10px;
   color: #777;
 }
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.login-links span {
+  cursor: pointer;
+  color: #1976d2;
+}
+
+.login-links span:hover {
+  text-decoration: underline;
+}

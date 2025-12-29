@@ -2,12 +2,12 @@ import { useState } from "react";
 import "./ProductCard.css";
 
 const ProductCard = ({ product, count = 0, onAdd, onRemove }) => {
-  const images = Array.isArray(product?.images)
-    ? product?.images.length > 0
-      ? product?.images
+  const images =
+    Array.isArray(product?.images) && product.images.length > 0
+      ? product.images
       : product?.image
-    : product?.image;
-  console.log(images, "images");
+      ? [product.image]
+      : [];
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const handleNextImage = () => {
@@ -23,12 +23,7 @@ const ProductCard = ({ product, count = 0, onAdd, onRemove }) => {
         alt="image"
         className="image-card"
       />
-      {/* {images?.length > 1 && (
-        <div className="image-btn">
-          <button onClick={handlePrevImage}>Prev</button>
-          <button onClick={handleNextImage}>Next</button>
-        </div>
-      )} */}
+
       <h5 className="title">{product?.title}</h5>
       <h4 className="price">Price:{product?.price}</h4>
       <div className="button-container">

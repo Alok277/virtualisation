@@ -1,7 +1,7 @@
 const Products = require("../models/products.model");
 
 const fetchProducts = async () => {
-  return Products.find({ isActive: true });
+  return Products.find();
 };
 
 const createProducts = async (data) => {

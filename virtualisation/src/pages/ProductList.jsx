@@ -12,12 +12,9 @@ const ProductList = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        // const response = await fetch("https://fakestoreapi.com/products");
         const response = await getProducts();
 
-        console.log(response, "response>>");
-
-        setProductList(response);
+        setProductList(response?.data);
       } catch (error) {
         console.log(error);
       }
@@ -31,7 +28,7 @@ const ProductList = () => {
     <div className="card-container">
       {productList?.map((product) => {
         const productCount =
-          cart.find((val) => val.id === product.id)?.quantity ?? 0;
+          cart.find((val) => val._id === product._id)?.quantity ?? 0;
         return (
           <ProductCard
             product={product}

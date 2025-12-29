@@ -4,13 +4,14 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   timeout: 10000,
   headers: {
-    "Contend-Type": "application/json",
+    "Content-Type": "application/json",
   },
+  withCredentials: true,
 });
 
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("token");
+    const token = window.__AUTH_TOKEN__;
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -24,22 +25,37 @@ api.interceptors.request.use(
   }
 );
 
-api.interceptors.response.use(
-  (response) => {
-    // Return only data (cleaner for components)
-    return response.data;
-  },
-  (error) => {
-    if (error.response) {
-      console.error("API Error:", error.response.status, error.response.data);
+// api.interceptors.response.use(
+//   (response) => response,
+//   async (error) => {
+//     const originalRequest = error.config;
+//     if (error.response?.status === 401 && !originalRequest._retry) {
+//       originalRequest._retry = true;
 
-      if (error.response.status === 401) {
-        // optional: auto logout
-        localStorage.removeItem("token");
-        window.location.href = "/login";
-      }
-    } else {
-      console.error("Network Error:", error.message);
+//       try {
+//         const response = await api.post(REFRESH);
+//         console.log(response.data.token, "response.data.token");
+//         window.__AUTH_TOKEN__ = response.data.token;
+
+//         originalRequest.headers.Authorization = `Bearer ${response.data.token}`;
+
+//         return api(originalRequest);
+//       } catch (error) {
+//         window.location.href = "/login";
+//       }
+//     }
+//     return Promise.reject(error);
+//   }
+// );
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const isRefreshCall = error.config?.url?.includes("/auth/refresh");
+
+    if (error.response?.status === 401 && !isRefreshCall) {
+      window.__AUTH_TOKEN__ = null;
+      // window.location.href = "/login";
     }
 
     return Promise.reject(error);
